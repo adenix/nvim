@@ -5,6 +5,10 @@ local term_opts = { silent = true }
 -- Shorten function name
 local keymap = vim.api.nvim_set_keymap
 
+-- Set leader key
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 -- Modes
 --   normal_mode = "n",
 --   insert_mode = "i",
@@ -36,12 +40,13 @@ keymap("n", "<S-Left>", ":vertical resize -2<CR>", opts)
 keymap("n", "<S-Right>", ":vertical resize +2<CR>", opts)
 
 -- NVimTree
-keymap("n", "<leader>e", ":NVimTreeToggle<CR>", opts)
+keymap("n", "<leader>e", ":NvimTreeToggle<CR>", opts)
 
 -- Telescope
-keymap("n", "<c-f>", ":Telescope find_files<CR>", opts)
+keymap("n", "<c-p>", ":Telescope find_files<CR>", opts)
+keymap("n", "<c-f>", ":Telescope live_grep<CR>", opts)
 
--- LSP Null LS Format
+-- LSP Format
 keymap("n", "<leader>f", ":Format<CR>", opts)
 
 -- Move text up and down (Option-jk)
